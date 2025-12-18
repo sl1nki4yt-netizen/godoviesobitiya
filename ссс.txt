@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Годовые события</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #f1f1f1;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(90deg, #4cc9f0, #4361ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #a5b4fc;
+            font-size: 1.2rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 8px;
+            color: #f1f1f1;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(90deg, #4361ee, #3a0ca3);
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.4);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        input, select, textarea {
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.3);
+            color: #f1f1f1;
+            font-size: 1rem;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4361ee;
+            box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: linear-gradient(90deg, #4361ee, #3a0ca3);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+        }
+
+        .result-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+            min-height: 200px;
+        }
+
+        .event-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #4361ee;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .event-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateX(5px);
+        }
+
+        .event-date {
+            color: #4cc9f0;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .event-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #f1f1f1;
+        }
+
+        .event-description {
+            color: #b8c1ec;
+            line-height: 1.6;
+        }
+
+        /* Кнопка добавления в закладки */
+        .bookmark-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            color: #ffd700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .bookmark-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.1);
+        }
+
+        .bookmark-btn.bookmarked {
+            background: rgba(255, 215, 0, 0.3);
+            color: #ffd700;
+        }
+
+        .bookmark-btn.bookmarked i::before {
+            content: "\f005";
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .calendar-header {
+            background: rgba(67, 97, 238, 0.3);
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .calendar-day {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .calendar-day:hover {
+            background: rgba(67, 97, 238, 0.2);
+        }
+
+        .calendar-day.has-event {
+            border: 2px solid #4cc9f0;
+        }
+
+        .calendar-day-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .calendar-event-dot {
+            width: 8px;
+            height: 8px;
+            background: #4cc9f0;
+            border-radius: 50%;
+            margin: 5px auto 0;
+        }
+
+        .bookmark-item {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+            border-left: 4px solid #ffd700;
+        }
+
+        .bookmark-date {
+            color: #ffd700;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bookmark-content {
+            margin: 10px 0;
+        }
+
+        .bookmark-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-small {
+            padding: 5px 15px;
+            font-size: 0.9rem;
+            border-radius: 5px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-view {
+            background: rgba(76, 201, 240, 0.2);
+            color: #4cc9f0;
+        }
+
+        .btn-view:hover {
+            background: rgba(76, 201, 240, 0.3);
+        }
+
+        .btn-delete {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+        }
+
+        .btn-delete:hover {
+            background: rgba(244, 67, 54, 0.3);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #a5b4fc;
+        }
+
+        .wiki-source {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .year-display {
+            font-size: 1.2rem;
+            color: #4cc9f0;
+            margin-bottom: 10px;
+            padding: 10px;
+            background: rgba(76, 201, 240, 0.1);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .error-message {
+            background: rgba(244, 67, 54, 0.1);
+            border-left: 4px solid #f44336;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #a5b4fc;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ffd700;
+            opacity: 0.5;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #a5b4fc;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-btn {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .input-group {
+                flex-direction: column;
+            }
+            
+            input, select, textarea {
+                min-width: 100%;
+            }
+            
+            .calendar {
+                grid-template-columns: repeat(7, 1fr);
+                gap: 5px;
+            }
+            
+            .calendar-day {
+                padding: 10px 5px;
+                min-height: 60px;
+            }
+            
+            .bookmark-btn {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-top: 10px;
+                width: auto;
+                height: auto;
+                border-radius: 8px;
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        .history-item {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-history {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .event-year-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .year-range {
+            color: #a5b4fc;
+            font-size: 0.9rem;
+        }
+
+        .bookmark-counter-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ffd700;
+            color: #000;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            min-width: 20px;
+            min-height: 20px;
+        }
+
+        .quick-add-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .quick-add-btn {
+            background: linear-gradient(90deg, #ffd700, #ff9800);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+        }
+
+        .quick-add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-history"></i> Годовые события</h1>
+            <p class="subtitle">Исторические события по датам с использованием Wikipedia API</p>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" data-page="main">
+                <i class="fas fa-home"></i> Главная
+            </button>
+            <button class="nav-btn" data-page="calendar">
+                <i class="fas fa-calendar-alt"></i> Календарь
+            </button>
+            <button class="nav-btn" data-page="history">
+                <i class="fas fa-history"></i> История
+            </button>
+            <button class="nav-btn" data-page="bookmarks" id="bookmarks-nav-btn">
+                <i class="fas fa-bookmark"></i> Закладки
+            </button>
+        </nav>
+
+        <!-- Главная страница -->
+        <div id="main-page" class="page active">
+            <div class="input-section">
+                <div class="quick-add-section">
+                    <h2><i class="fas fa-search"></i> Поиск исторических событий</h2>
+                    <button class="quick-add-btn" id="quick-add-all-btn">
+                        <i class="fas fa-star"></i> Добавить все события в закладки
+                    </button>
+                </div>
+                <div class="input-group">
+                    <input type="date" id="date-input" value="2023-01-01">
+                    <button class="btn" id="search-btn">
+                        <i class="fas fa-search"></i> Найти события
+                    </button>
+                </div>
+                
+                <div class="input-group">
+                    <input type="text" id="event-input" placeholder="Введите название события...">
+                    <button class="btn" id="search-by-event-btn">
+                        <i class="fas fa-history"></i> Найти по событию
+                    </button>
+                </div>
+
+                <div class="year-range">
+                    <p><i class="fas fa-info-circle"></i> Поиск учитывает полную дату: день, месяц и год</p>
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h3><i class="fas fa-list"></i> Результаты поиска</h3>
+                <div id="results"></div>
+            </div>
+        </div>
+
+        <!-- Календарь -->
+        <div id="calendar-page" class="page">
+            <div class="input-section">
+                <h2><i class="fas fa-calendar-alt"></i> Календарь событий</h2>
+                <div class="input-group">
+                    <select id="month-select">
+                        <option value="0">Январь</option>
+                        <option value="1">Февраль</option>
+                        <option value="2">Март</option>
+                        <option value="3">Апрель</option>
+                        <option value="4">Май</option>
+                        <option value="5">Июнь</option>
+                        <option value="6">Июль</option>
+                        <option value="7">Август</option>
+                        <option value="8">Сентябрь</option>
+                        <option value="9">Октябрь</option>
+                        <option value="10">Ноябрь</option>
+                        <option value="11">Декабрь</option>
+                    </select>
+                    <select id="year-select">
+                        <!-- Годы будут заполнены JavaScript -->
+                    </select>
+                    <button class="btn" id="load-calendar-btn">
+                        <i class="fas fa-sync-alt"></i> Обновить календарь
+                    </button>
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h3><i class="fas fa-calendar"></i> Календарь на <span id="current-month-year"></span></h3>
+                <div class="calendar" id="calendar-container">
+                    <!-- Календарь будет заполнен JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- История поиска -->
+        <div id="history-page" class="page">
+            <div class="input-section">
+                <h2><i class="fas fa-history"></i> История поиска</h2>
+                <button class="btn" id="clear-history-btn">
+                    <i class="fas fa-trash"></i> Очистить историю
+                </button>
+            </div>
+
+            <div class="result-section">
+                <h3><i class="fas fa-list-ol"></i> Последние поисковые запросы</h3>
+                <div class="search-history" id="search-history">
+                    <!-- История будет заполнена JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Закладки -->
+        <div id="bookmarks-page" class="page">
+            <div class="input-section">
+                <div class="quick-add-section">
+                    <h2><i class="fas fa-bookmark"></i> Мои закладки</h2>
+                    <button class="btn" id="clear-bookmarks-btn">
+                        <i class="fas fa-trash"></i> Очистить все закладки
+                    </button>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="filter-bookmarks" placeholder="Фильтровать закладки..." onkeyup="filterBookmarks()">
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h3><i class="fas fa-bookmarks"></i> Сохраненные события</h3>
+                <div id="bookmarks-list">
+                    <!-- Закладки будут заполнены JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Использует Wikipedia API для получения исторических данных</p>
+            <p>© 2023 Годовые события. Все права защищены.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Элементы страниц
+        const pages = {
+            main: document.getElementById('main-page'),
+            calendar: document.getElementById('calendar-page'),
+            history: document.getElementById('history-page'),
+            bookmarks: document.getElementById('bookmarks-page')
+        };
+
+        // Навигационные кнопки
+        const navButtons = document.querySelectorAll('.nav-btn');
+
+        // Текущие события для быстрого добавления
+        let currentSearchResults = [];
+
+        // Переключение между страницами
+        navButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const pageId = button.getAttribute('data-page');
+                
+                // Убираем активный класс у всех кнопок и страниц
+                navButtons.forEach(btn => btn.classList.remove('active'));
+                Object.values(pages).forEach(page => page.classList.remove('active'));
+                
+                // Добавляем активный класс выбранной кнопке и странице
+                button.classList.add('active');
+                pages[pageId].classList.add('active');
+                
+                // Загружаем данные для страницы, если необходимо
+                if (pageId === 'calendar') {
+                    loadCalendar();
+                } else if (pageId === 'history') {
+                    loadSearchHistory();
+                } else if (pageId === 'bookmarks') {
+                    loadBookmarks();
+                }
+            });
+        });
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Установка сегодняшней даты по умолчанию
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date-input').value = today;
+            
+            // Заполнение годов для выпадающего списка
+            const yearSelect = document.getElementById('year-select');
+            const currentYear = new Date().getFullYear();
+            for (let year = 1900; year <= currentYear + 10; year++) {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                yearSelect.appendChild(option);
+            }
+            yearSelect.value = currentYear;
+            
+            // Установка текущего месяца
+            const currentMonth = new Date().getMonth();
+            document.getElementById('month-select').value = currentMonth;
+            
+            // Загрузка календаря
+            loadCalendar();
+            
+            // Загрузка истории поиска
+            loadSearchHistory();
+            
+            // Инициализация счетчика закладок
+            updateBookmarkCounter();
+            
+            // Установка обработчиков событий
+            setupEventHandlers();
+        });
+
+        // Настройка обработчиков событий
+        function setupEventHandlers() {
+            // Поиск событий по дате
+            document.getElementById('search-btn').addEventListener('click', searchEventsByFullDate);
+            
+            // Поиск событий по названию
+            document.getElementById('search-by-event-btn').addEventListener('click', searchEventsByName);
+            
+            // Кнопка загрузки календаря
+            document.getElementById('load-calendar-btn').addEventListener('click', loadCalendar);
+            
+            // Кнопка очистки истории
+            document.getElementById('clear-history-btn').addEventListener('click', clearHistory);
+            
+            // Кнопка очистки всех закладок
+            document.getElementById('clear-bookmarks-btn').addEventListener('click', clearAllBookmarks);
+            
+            // Кнопка быстрого добавления всех событий
+            document.getElementById('quick-add-all-btn').addEventListener('click', addAllEventsToBookmarks);
+            
+            // Поиск при нажатии Enter в поле события
+            document.getElementById('event-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchEventsByName();
+                }
+            });
+        }
+
+        // Функция поиска событий по полной дате
+        async function searchEventsByFullDate() {
+            const dateInput = document.getElementById('date-input').value;
+            const resultsDiv = document.getElementById('results');
+            
+            if (!dateInput) {
+                alert('Пожалуйста, выберите дату');
+                return;
+            }
+            
+            // Показать индикатор загрузки
+            resultsDiv.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Поиск исторических событий...</div>';
+            
+            try {
+                // Получение полной даты
+                const date = new Date(dateInput);
+                const year = date.getFullYear();
+                const month = date.getMonth() + 1;
+                const day = date.getDate();
+                
+                // Проверка на будущую дату
+                const currentDate = new Date();
+                if (date > currentDate) {
+                    resultsDiv.innerHTML = `
+                        <div class="error-message">
+                            <div class="event-date">${formatFullDate(dateInput)}</div>
+                            <div class="event-title">Будущая дата</div>
+                            <div class="event-description">Вы выбрали дату из будущего. Пожалуйста, выберите прошедшую дату для поиска исторических событий.</div>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Получаем события
+                const events = await fetchHistoricalEventsForYear(year, month, day);
+                
+                // Сохранение в историю поиска
+                saveToSearchHistory(`События за ${formatFullDate(dateInput)}`, events.length);
+                
+                // Сохраняем текущие результаты для быстрого добавления
+                currentSearchResults = {
+                    date: dateInput,
+                    events: events,
+                    searchDate: new Date().toISOString()
+                };
+                
+                // Отображение результатов
+                displayEventsByYear(events, dateInput);
+            } catch (error) {
+                console.error('Ошибка поиска:', error);
+                resultsDiv.innerHTML = `
+                    <div class="error-message">
+                        <div class="event-date">Ошибка</div>
+                        <div class="event-title">Не удалось загрузить события</div>
+                        <div class="event-description">${error.message}. Пожалуйста, попробуйте другую дату или проверьте подключение к интернету.</div>
+                    </div>
+                `;
+            }
+        }
+
+        // Функция получения исторических событий за конкретный год
+        async function fetchHistoricalEventsForYear(year, month, day) {
+            // Массив для хранения всех найденных событий
+            const allEvents = [];
+            
+            // Для демонстрации используем несколько исторических дат
+            // В реальном приложении здесь должен быть API с историческими событиями по годам
+            
+            // Загружаем события для этого дня и месяца из разных исторических периодов
+            const eventsPromises = [];
+            
+            // Проверяем события в разные годы (например, каждые 100 лет до выбранного года)
+            const startYear = Math.max(year - 2000, 100);
+            
+            for (let y = startYear; y <= year; y += 100) {
+                if (y !== year) {
+                    // Для невыбранного года ищем события этого дня и месяца
+                    eventsPromises.push(fetchWikipediaEvents(month, day, y));
+                }
+            }
+            
+            // Также ищем события именно выбранного года
+            eventsPromises.push(fetchWikipediaEvents(month, day, year));
+            
+            // Выполняем все запросы параллельно
+            const results = await Promise.allSettled(eventsPromises);
+            
+            // Обрабатываем результаты
+            results.forEach((result, index) => {
+                if (result.status === 'fulfilled' && result.value && result.value.length > 0) {
+                    const eventYear = startYear + (index * 100);
+                    if (index === results.length - 1) {
+                        // Это выбранный год
+                        result.value.forEach(event => {
+                            allEvents.push({
+                                ...event,
+                                isSelectedYear: true,
+                                exactYear: year,
+                                id: generateEventId(event, year)
+                            });
+                        });
+                    } else {
+                        // Это исторические события для этого дня и месяца
+                        result.value.forEach(event => {
+                            allEvents.push({
+                                ...event,
+                                isSelectedYear: false,
+                                exactYear: eventYear,
+                                id: generateEventId(event, eventYear)
+                            });
+                        });
+                    }
+                }
+            });
+            
+            // Если событий не найдено, создаем демонстрационные данные
+            if (allEvents.length === 0) {
+                return generateDemoEvents(year, month, day);
+            }
+            
+            return allEvents;
+        }
+
+        // Генерация уникального ID для события
+        function generateEventId(event, year) {
+            const timestamp = Date.now();
+            const random = Math.random().toString(36).substring(2, 9);
+            const textHash = event.text ? event.text.substring(0, 20).replace(/\s+/g, '-') : 'event';
+            return `${year}-${textHash}-${timestamp}-${random}`;
+        }
+
+        // Функция получения событий из Wikipedia с указанием года
+        async function fetchWikipediaEvents(month, day, year = null) {
+            try {
+                // Wikipedia API для получения событий по дню и месяцу
+                const url = `https://ru.wikipedia.org/api/rest_v1/feed/onthisday/events/${month}/${day}`;
+                
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                if (!data.events || data.events.length === 0) {
+                    return [];
+                }
+                
+                // Фильтруем события по году, если указан
+                if (year) {
+                    // Для Wikipedia события уже имеют поле year
+                    return data.events.filter(event => 
+                        event.year && Math.abs(event.year - year) <= 1
+                    );
+                }
+                
+                return data.events.slice(0, 10);
+            } catch (error) {
+                console.warn(`Не удалось загрузить события для ${day}.${month}:`, error);
+                return [];
+            }
+        }
+
+        // Функция генерации демо-событий (если API не работает)
+        function generateDemoEvents(year, month, day) {
+            const demoEvents = [];
+            const monthNames = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 
+                               'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+            
+            // Событие для выбранного года
+            demoEvents.push({
+                year: year,
+                text: `Важное историческое событие ${year} года`,
+                pages: [{
+                    extract: `В этот день, ${day} ${monthNames[month-1]} ${year} года, произошло значимое историческое событие, которое повлияло на ход истории.`
+                }],
+                isSelectedYear: true,
+                exactYear: year,
+                id: generateEventId({text: `Важное историческое событие ${year} года`}, year)
+            });
+            
+            // Добавляем несколько исторических событий для этого дня и месяца
+            const historicalYears = [
+                year - 100,
+                year - 500,
+                year - 1000
+            ].filter(y => y > 0);
+            
+            historicalYears.forEach(historicalYear => {
+                demoEvents.push({
+                    year: historicalYear,
+                    text: `Историческое событие ${day} ${monthNames[month-1]} ${historicalYear} года`,
+                    pages: [{
+                        extract: `В этот день в ${historicalYear} году произошло важное событие, которое отмечается в исторических хрониках.`
+                    }],
+                    isSelectedYear: false,
+                    exactYear: historicalYear,
+                    id: generateEventId({text: `Историческое событие ${day} ${monthNames[month-1]} ${historicalYear} года`}, historicalYear)
+                });
+            });
+            
+            return demoEvents;
+        }
+
+        // Функция поиска событий по названию
+        async function searchEventsByName() {
+            const eventInput = document.getElementById('event-input').value.trim();
+            const resultsDiv = document.getElementById('results');
+            
+            if (!eventInput) {
+                alert('Пожалуйста, введите название события');
+                return;
+            }
+            
+            // Показать индикатор загрузки
+            resultsDiv.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Поиск события...</div>';
+            
+            try {
+                // Используем Wikipedia API для поиска события
+                const eventData = await searchWikipediaEvent(eventInput);
+                
+                // Сохранение в историю поиска
+                saveToSearchHistory(`Поиск: "${eventInput}"`, 1);
+                
+                // Отображение результатов
+                displayEventSearchResults(eventData, eventInput);
+            } catch (error) {
+                resultsDiv.innerHTML = `<div class="error-message">
+                    <div class="event-date">Ошибка</div>
+                    <div class="event-title">Не удалось найти событие</div>
+                    <div class="event-description">${error.message}</div>
+                </div>`;
+            }
+        }
+
+        // Функция поиска события в Wikipedia
+        async function searchWikipediaEvent(eventName) {
+            // Используем поиск Wikipedia
+            const searchUrl = `https://ru.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(eventName)}&format=json&origin=*`;
+            
+            const response = await fetch(searchUrl);
+            
+            if (!response.ok) {
+                throw new Error('Не удалось выполнить поиск в Wikipedia');
+            }
+            
+            const data = await response.json();
+            
+            if (data.query.search.length === 0) {
+                throw new Error('Событие не найдено');
+            }
+            
+            // Получаем подробную информацию о первом результате
+            const pageId = data.query.search[0].pageid;
+            const pageUrl = `https://ru.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=true&pageids=${pageId}&format=json&origin=*`;
+            
+            const pageResponse = await fetch(pageUrl);
+            const pageData = await pageResponse.json();
+            
+            return {
+                title: data.query.search[0].title,
+                snippet: data.query.search[0].snippet,
+                pageId: pageId,
+                extract: pageData.query.pages[pageId].extract || ''
+            };
+        }
+
+        // Функция отображения событий с учетом года
+        function displayEventsByYear(events, date) {
+            const resultsDiv = document.getElementById('results');
+            
+            if (!events || events.length === 0) {
+                resultsDiv.innerHTML = `<div class="event-card">
+                    <div class="year-display">${formatFullDate(date)}</div>
+                    <div class="event-title">События не найдены</div>
+                    <div class="event-description">Для этой даты не найдено исторических событий в базе данных.</div>
+                </div>`;
+                return;
+            }
+            
+            const dateObj = new Date(date);
+            const selectedYear = dateObj.getFullYear();
+            
+            let html = `<div class="year-display">
+                <i class="fas fa-calendar-day"></i> Исторические события для ${formatFullDate(date)}
+            </div>`;
+            
+            // Разделяем события на выбранный год и исторические
+            const selectedYearEvents = events.filter(e => e.isSelectedYear);
+            const historicalEvents = events.filter(e => !e.isSelectedYear);
+            
+            // События выбранного года
+            if (selectedYearEvents.length > 0) {
+                html += `<h4><i class="fas fa-star"></i> События ${selectedYear} года:</h4>`;
+                
+                selectedYearEvents.forEach(event => {
+                    const isBookmarked = isEvent
